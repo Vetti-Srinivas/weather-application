@@ -1,4 +1,4 @@
-# SapphireIQ Weather App
+ Weather App
 
 A weather app made with React, Vite and Material UI. It shows live weather from OpenWeatherMap for any city.
 
