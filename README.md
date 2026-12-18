@@ -131,15 +131,18 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-## Lint, build and preview
+## Lint, test, build and preview
 
 ```
 npm run lint
+npm test
 npm run build
 npm run preview
 ```
 
-`npm run lint` checks the code with ESLint. `npm run build` makes the production files in `dist/`. `npm run preview` serves the built app. Open the link shown in the terminal.
+`npm run lint` checks the code with ESLint. `npm test` runs the Vitest tests once. `npm run build` makes the production files in `dist/`. `npm run preview` serves the built app. Open the link shown in the terminal.
+
+The tests cover the weather API error messages in `src/services/weatherApi.test.js` and the temperature unit conversion in `src/components/InfoBox.test.jsx`.
 
 ## Deploy to GitHub Pages
 
@@ -156,6 +159,8 @@ The base path in `vite.config.js` is `/weather-application/`, which matches the 
 | `src/components/InfoBox.jsx` | Weather card, colors and icons that change with the weather |
 | `src/hooks/useWeather.js` | Weather state: data, loading, error, last updated time, unit |
 | `src/services/weatherApi.js` | OpenWeatherMap API call and error messages |
+| `src/services/weatherApi.test.js` | Tests for the API call and its error messages |
+| `src/components/InfoBox.test.jsx` | Tests for the temperature unit conversion |
 | `src/context/WeatherContext.jsx` | Shares the weather state with all components |
 | `src/App.jsx` | Main application component; wraps the page with the provider |
 | `src/main.jsx` | React entry point and Material UI theme |
@@ -180,6 +185,7 @@ weather-app/
 |   |
 |   ├── components/
 |   |   ├── InfoBox.jsx
+|   |   ├── InfoBox.test.jsx
 |   |   └── SearchBox.jsx
 |   |
 |   ├── context/
@@ -192,7 +198,8 @@ weather-app/
 |   |   └── Home.jsx
 |   |
 |   ├── services/
-|   |   └── weatherApi.js
+|   |   ├── weatherApi.js
+|   |   └── weatherApi.test.js
 |   |
 |   ├── App.css
 |   ├── App.jsx
@@ -226,11 +233,13 @@ src/App.css
 src/App.jsx
 src/main.jsx
 src/components/InfoBox.jsx
+src/components/InfoBox.test.jsx
 src/components/SearchBox.jsx
 src/context/WeatherContext.jsx
 src/hooks/useWeather.js
 src/pages/Home.jsx
 src/services/weatherApi.js
+src/services/weatherApi.test.js
 ```
 
 Do not push these. They are not needed to run the app, or they hold your secret key:

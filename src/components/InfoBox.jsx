@@ -108,10 +108,10 @@ function renderWeatherIcon(temp, main = '', sx) {
   }
 }
 
-const convertTemp = (celsius, unit) =>
+export const convertTemp = (celsius, unit) =>
   unit === 'imperial' ? (celsius * 9) / 5 + 32 : celsius
 
-const formatTemp = (celsius, unit) => Math.round(convertTemp(celsius, unit))
+export const formatTemp = (celsius, unit) => Math.round(convertTemp(celsius, unit))
 
 function getTempColor(celsius) {
   if (celsius > 30) return '#dc2626'

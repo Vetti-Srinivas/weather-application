@@ -30,6 +30,8 @@ export default defineConfig([
           allowExportNames: [
             'DEFAULT_PAGE_GRADIENT',
             'getWeatherTier',
+            'convertTemp',
+            'formatTemp',
             'useWeatherContext',
           ],
         },
