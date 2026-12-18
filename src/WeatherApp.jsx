@@ -135,7 +135,7 @@ export default function WeatherApp() {
               <WbCloudyIcon sx={{ fontSize: 40, color: '#2563eb' }} />
               <Box>
                 <Typography variant="h5" fontWeight={700} color="#0f172a">
-                  SapphireIQ Weather
+                  Weather Application
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
                   React • Material UI • OpenWeatherMap

@@ -1,4 +1,4 @@
- Weather Application
+# Weather Application
 
 A weather app made with React, Vite and Material UI. It shows live weather from OpenWeatherMap for any city.
 
@@ -96,6 +96,20 @@ npm run preview
 ```
 
 Open the link shown in the terminal.
+
+## What each file does
+
+| File | Purpose |
+|---|---|
+| SearchBox.jsx | City search and input validation |
+| InfoBox.jsx | Display weather information |
+| WeatherApp.jsx | API integration and state management |
+| App.jsx | Main application component |
+| App.css | Application styling |
+| main.jsx | React application entry point |
+| .env | Store API key |
+| index.html | Main HTML page |
+| package.json | Dependencies and scripts |
 
 ## Project files
 
