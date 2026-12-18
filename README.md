@@ -1,4 +1,4 @@
- Weather App
+ Weather Application
 
 A weather app made with React, Vite and Material UI. It shows live weather from OpenWeatherMap for any city.
 
