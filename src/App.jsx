@@ -1,5 +1,10 @@
-import WeatherApp from './WeatherApp.jsx'
+import { WeatherProvider } from './context/WeatherContext.jsx'
+import Home from './pages/Home.jsx'
 
 export default function App() {
-  return <WeatherApp />
+  return (
+    <WeatherProvider>
+      <Home />
+    </WeatherProvider>
+  )
 }

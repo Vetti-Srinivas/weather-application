@@ -24,6 +24,14 @@ Phone:
 - Colors and icons change with the temperature and weather condition.
 - Shows a loading spinner, an empty state and clear error alerts.
 
+## How the code is organized
+
+- `services/weatherApi.js` calls the OpenWeatherMap API and turns the response into one simple object.
+- `hooks/useWeather.js` holds the weather state: data, loading, error, last updated time and unit.
+- `context/WeatherContext.jsx` shares that state with all components.
+- `pages/Home.jsx` is the main weather page.
+- `components/SearchBox.jsx` and `components/InfoBox.jsx` are the search form and the weather card.
+
 ## What you need
 
 - Node.js (version 18 or newer)
@@ -143,15 +151,18 @@ The base path in `vite.config.js` is `/weather-application/`, which matches the 
 
 | File | Purpose |
 |---|---|
-| SearchBox.jsx | City search and input validation |
-| InfoBox.jsx | Display weather information |
-| WeatherApp.jsx | API integration and state management |
-| App.jsx | Main application component |
-| App.css | Application styling |
-| main.jsx | React application entry point |
-| .env | Store API key |
-| index.html | Main HTML page |
-| package.json | Dependencies and scripts |
+| `src/pages/Home.jsx` | Main weather page: header, unit switch, alert, spinner and card |
+| `src/components/SearchBox.jsx` | City search form and input validation |
+| `src/components/InfoBox.jsx` | Weather card, colors and icons that change with the weather |
+| `src/hooks/useWeather.js` | Weather state: data, loading, error, last updated time, unit |
+| `src/services/weatherApi.js` | OpenWeatherMap API call and error messages |
+| `src/context/WeatherContext.jsx` | Shares the weather state with all components |
+| `src/App.jsx` | Main application component; wraps the page with the provider |
+| `src/main.jsx` | React entry point and Material UI theme |
+| `src/App.css` | Application styling |
+| `.env` | Stores the API key |
+| `index.html` | Main HTML page |
+| `package.json` | Dependencies and scripts |
 
 ## Project files
 
@@ -168,12 +179,23 @@ weather-app/
 ├── src/
 |   |
 |   ├── components/
-|   |   ├── SearchBox.jsx
-|   |   └── InfoBox.jsx
+|   |   ├── InfoBox.jsx
+|   |   └── SearchBox.jsx
 |   |
-|   ├── WeatherApp.jsx
-|   ├── App.jsx
+|   ├── context/
+|   |   └── WeatherContext.jsx
+|   |
+|   ├── hooks/
+|   |   └── useWeather.js
+|   |
+|   ├── pages/
+|   |   └── Home.jsx
+|   |
+|   ├── services/
+|   |   └── weatherApi.js
+|   |
 |   ├── App.css
+|   ├── App.jsx
 |   └── main.jsx
 |
 ├── .env
@@ -183,7 +205,7 @@ weather-app/
 └── package.json
 ```
 
-Extra files in this repository: `.gitignore`, `README.md`, `vite.config.js`, `eslint.config.js`, `screenshots/`, `public/.gitkeep` and `.github/workflows/deploy.yml`. They help to run, check and deploy the app.
+Extra files in this repository: `.gitignore`, `README.md`, `vite.config.js`, `eslint.config.js`, `package-lock.json`, `screenshots/`, `public/.gitkeep` and `.github/workflows/deploy.yml`. They help to run, check and deploy the app.
 
 Push these files to GitHub:
 
@@ -194,6 +216,7 @@ Push these files to GitHub:
 eslint.config.js
 README.md
 index.html
+package-lock.json
 package.json
 vite.config.js
 public/.gitkeep
@@ -202,9 +225,12 @@ screenshots/mobile.png
 src/App.css
 src/App.jsx
 src/main.jsx
-src/WeatherApp.jsx
 src/components/InfoBox.jsx
 src/components/SearchBox.jsx
+src/context/WeatherContext.jsx
+src/hooks/useWeather.js
+src/pages/Home.jsx
+src/services/weatherApi.js
 ```
 
 Do not push these. They are not needed to run the app, or they hold your secret key:

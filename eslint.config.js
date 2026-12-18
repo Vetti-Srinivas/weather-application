@@ -27,7 +27,11 @@ export default defineConfig([
         'error',
         {
           allowConstantExport: true,
-          allowExportNames: ['DEFAULT_PAGE_GRADIENT', 'getWeatherTier'],
+          allowExportNames: [
+            'DEFAULT_PAGE_GRADIENT',
+            'getWeatherTier',
+            'useWeatherContext',
+          ],
         },
       ],
     },
