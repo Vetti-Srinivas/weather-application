@@ -97,24 +97,53 @@ npm run preview
 
 Open the link shown in the terminal.
 
-## Files to push to GitHub
+## Project files
 
-Push these files to your repository:
+```
+weather-app/
+|
+├── public/
+|   └── .gitkeep
+|
+├── src/
+|   |
+|   ├── components/
+|   |   ├── SearchBox.jsx
+|   |   └── InfoBox.jsx
+|   |
+|   ├── WeatherApp.jsx
+|   ├── App.jsx
+|   ├── App.css
+|   └── main.jsx
+|
+├── .env
+├── index.html
+└── package.json
+```
+
+Extra files in this repository: `.gitignore`, `README.md`, `vite.config.js` and `.github/workflows/deploy.yml`. They are needed to run the app and to deploy it to GitHub Pages.
+
+Push these files to GitHub:
 
 ```
 .gitignore
+.github/workflows/deploy.yml
 README.md
 index.html
 package.json
 vite.config.js
+public/.gitkeep
 src/App.css
 src/App.jsx
 src/main.jsx
+src/WeatherApp.jsx
+src/components/InfoBox.jsx
+src/components/SearchBox.jsx
 ```
 
 Do not push these. They are not needed to run the app, or they hold your secret key:
 
-- `.env` (holds your API key)
+- `.env` (holds your API key; keep it on your computer only)
 - `node_modules/` (make it again with `npm install`)
 - `dist/` (make it again with `npm run build`)
 - `.zip` files
