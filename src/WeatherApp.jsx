@@ -28,7 +28,7 @@ const DEFAULT_CITY = 'London'
 export default function WeatherApp() {
   const [weatherInfo, setWeatherInfo] = useState(null)
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [lastUpdated, setLastUpdated] = useState(null)
   const [unit, setUnit] = useState('metric') // 'metric' = °C, 'imperial' = °F
 
@@ -51,7 +51,9 @@ export default function WeatherApp() {
       response = await fetch(`${API_URL}?${params.toString()}`)
     } catch (networkError) {
       console.error('Weather API network failure:', networkError)
-      throw new Error('Network error. Check your internet connection and try again.')
+      throw new Error('Network error. Check your internet connection and try again.', {
+        cause: networkError,
+      })
     }
 
     if (!response.ok) {
@@ -104,8 +106,28 @@ export default function WeatherApp() {
 
   // Load the default city when the app mounts for the first time.
   useEffect(() => {
-    updateInfo(DEFAULT_CITY)
-  }, [updateInfo])
+    let cancelled = false
+
+    getWeatherInfo(DEFAULT_CITY)
+      .then((info) => {
+        if (cancelled) return
+        setWeatherInfo(info)
+        setLastUpdated(new Date())
+      })
+      .catch((err) => {
+        if (cancelled) return
+        console.error('Weather update failed:', err)
+        setWeatherInfo(null)
+        setError(err.message || 'Could not load weather data. Please try again.')
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [getWeatherInfo])
 
   const handleUnitChange = (event, nextUnit) => {
     if (nextUnit) setUnit(nextUnit)

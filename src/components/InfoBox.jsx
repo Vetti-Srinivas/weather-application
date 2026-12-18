@@ -81,20 +81,20 @@ export function getWeatherTier(temp, main = '') {
   return TIERS.mild
 }
 
-function getWeatherIcon(temp, main = '') {
-  if (temp <= 0) return AcUnitIcon
+function renderWeatherIcon(temp, main = '', sx) {
+  if (temp <= 0) return <AcUnitIcon sx={sx} />
   switch (main.toLowerCase()) {
     case 'clear':
-      return WbSunnyIcon
+      return <WbSunnyIcon sx={sx} />
     case 'clouds':
-      return CloudIcon
+      return <CloudIcon sx={sx} />
     case 'rain':
     case 'drizzle':
-      return WaterDropIcon
+      return <WaterDropIcon sx={sx} />
     case 'thunderstorm':
-      return ThunderstormIcon
+      return <ThunderstormIcon sx={sx} />
     case 'snow':
-      return AcUnitIcon
+      return <AcUnitIcon sx={sx} />
     case 'mist':
     case 'fog':
     case 'haze':
@@ -102,9 +102,9 @@ function getWeatherIcon(temp, main = '') {
     case 'dust':
     case 'sand':
     case 'ash':
-      return AirIcon
+      return <AirIcon sx={sx} />
     default:
-      return WbCloudyIcon
+      return <WbCloudyIcon sx={sx} />
   }
 }
 
@@ -156,7 +156,6 @@ export default function InfoBox({ info, unit }) {
   if (!info) return null
 
   const tier = getWeatherTier(info.temp, info.main)
-  const WeatherIcon = getWeatherIcon(info.temp, info.main)
   const symbol = unit === 'imperial' ? 'F' : 'C'
   const windSpeed =
     unit === 'imperial'
@@ -197,7 +196,10 @@ export default function InfoBox({ info, unit }) {
             boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.7)',
           }}
         >
-          <WeatherIcon sx={{ fontSize: 72, color: tier.iconColor }} />
+          {renderWeatherIcon(info.temp, info.main, {
+            fontSize: 72,
+            color: tier.iconColor,
+          })}
         </Box>
         <Typography
           variant="h5"

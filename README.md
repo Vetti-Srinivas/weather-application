@@ -1,18 +1,53 @@
 # Weather Application
 
-A weather app made with React, Vite and Material UI. It shows live weather from OpenWeatherMap for any city.
+A weather web app made with React, Vite and Material UI. It shows live weather from OpenWeatherMap for any city.
+
+- **Live site:** https://vetti-srinivas.github.io/weather-application/
+- **Repository:** https://github.com/Vetti-Srinivas/weather-application
+
+## Screenshots
+
+Desktop:
+
+![Weather Application on desktop](screenshots/desktop.png)
+
+Phone:
+
+<img src="screenshots/mobile.png" alt="Weather Application on a phone" width="320" />
+
+## Features
+
+- Shows the current weather for any city. London loads by default.
+- Checks the city name before searching: empty, only spaces, or shorter than 2 letters.
+- Shows temperature, feels like, min / max, humidity, wind speed and condition.
+- Switch between °C and °F. Wind speed shows in km/h or mph.
+- Colors and icons change with the temperature and weather condition.
+- Shows a loading spinner, an empty state and clear error alerts.
 
 ## What you need
 
 - Node.js (version 18 or newer)
 - An OpenWeatherMap API key
 
+## Environment variables
+
+| Name | Required | What it is |
+|---|---|---|
+| `VITE_OPENWEATHER_API_KEY` | Yes | Your OpenWeatherMap API key. The app reads it from the `.env` file. |
+
+The repository has `.env.example` with an empty value. Put your real key only in `.env`.
+
 ## 1. Set the API key
 
 The app reads the key from a file named `.env` in the project folder.
 
-1. Create a file named `.env` in the project root.
-2. Add this line, and put your real key after the `=`:
+1. Copy `.env.example` to `.env`:
+
+   ```
+   Copy-Item .env.example .env
+   ```
+
+2. Open `.env` and put your real key after the `=`:
 
    ```
    VITE_OPENWEATHER_API_KEY=your_key_here
@@ -44,7 +79,7 @@ npm run dev
 
 `npm install` is needed only the first time.
 
-The terminal shows a link, for example `http://localhost:5173/`. Hold **Ctrl** and click the link to open the app in your browser.
+The terminal shows a link, for example `http://localhost:5173/weather-application/`. Hold **Ctrl** and click the link to open the app in your browser.
 
 If that port is busy, Vite picks another port, such as 5174. Click the link shown in the terminal.
 
@@ -88,14 +123,21 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-## Build for production
+## Lint, build and preview
 
 ```
+npm run lint
 npm run build
 npm run preview
 ```
 
-Open the link shown in the terminal.
+`npm run lint` checks the code with ESLint. `npm run build` makes the production files in `dist/`. `npm run preview` serves the built app. Open the link shown in the terminal.
+
+## Deploy to GitHub Pages
+
+Push your changes to the `main` branch. The workflow in `.github/workflows/deploy.yml` builds the app and deploys it to GitHub Pages. The API key comes from the repository secret `VITE_OPENWEATHER_API_KEY`.
+
+The base path in `vite.config.js` is `/weather-application/`, which matches the repository name.
 
 ## What each file does
 
@@ -119,6 +161,10 @@ weather-app/
 ├── public/
 |   └── .gitkeep
 |
+├── screenshots/
+|   ├── desktop.png
+|   └── mobile.png
+|
 ├── src/
 |   |
 |   ├── components/
@@ -131,22 +177,28 @@ weather-app/
 |   └── main.jsx
 |
 ├── .env
+├── .env.example
+├── eslint.config.js
 ├── index.html
 └── package.json
 ```
 
-Extra files in this repository: `.gitignore`, `README.md`, `vite.config.js` and `.github/workflows/deploy.yml`. They are needed to run the app and to deploy it to GitHub Pages.
+Extra files in this repository: `.gitignore`, `README.md`, `vite.config.js`, `eslint.config.js`, `screenshots/`, `public/.gitkeep` and `.github/workflows/deploy.yml`. They help to run, check and deploy the app.
 
 Push these files to GitHub:
 
 ```
 .gitignore
 .github/workflows/deploy.yml
+.env.example
+eslint.config.js
 README.md
 index.html
 package.json
 vite.config.js
 public/.gitkeep
+screenshots/desktop.png
+screenshots/mobile.png
 src/App.css
 src/App.jsx
 src/main.jsx
